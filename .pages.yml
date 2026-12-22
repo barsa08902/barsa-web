@@ -1,7 +1,7 @@
 media:
   input: fotos
   output: /fotos
-  extensions: [jpg, jpeg, png, webp]
+  extensions: [jpg, jpeg, png, webp, gif]
 content:
   - name: exposiciones
     label: Exposiciones

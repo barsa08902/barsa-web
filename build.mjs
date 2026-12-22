@@ -27,12 +27,13 @@ async function foto(ruta){
  const org=path.join("fotos",path.normalize("/"+decodeURI(ruta).replace(/^\/?fotos\//,"")));let r;
  if(!fs.existsSync(org))aviso("falta la foto "+ruta);
  else try{
+  const gif=/\.gif$/i.test(org); // los GIF conservan la animación y su tamaño
   const n=String(hechas.size+1)+"-"+path.parse(org).name.replace(/[^\w-]+/g,"-"),t=[];
   for(const w of[1000,2200]){
-   const i=await sharp(org).rotate().resize({width:w,height:w,fit:"inside",withoutEnlargement:true}).webp({quality:80}).toFile(`${D}/f/${n}-${w}.webp`);
-   t.push({u:`/f/${n}-${w}.webp`,w:i.width,h:i.height});
+   const i=await (gif?sharp(org,{animated:true}):sharp(org).rotate()).resize({width:w,height:w,fit:"inside",withoutEnlargement:true}).webp({quality:80}).toFile(`${D}/f/${n}-${w}.webp`);
+   t.push({u:`/f/${n}-${w}.webp`,w:i.width,h:i.pageHeight??i.height});
   }
-  r={src:t[1].u,w:t[1].w,h:t[1].h,set:t[0].w<t[1].w?`${t[0].u} ${t[0].w}w, ${t[1].u} ${t[1].w}w`:""};
+  r={gif,src:t[1].u,w:t[1].w,h:t[1].h,set:t[0].w<t[1].w?`${t[0].u} ${t[0].w}w, ${t[1].u} ${t[1].w}w`:""};
  }catch(e){aviso("no se puede usar la foto "+ruta+": "+e.message)}
  hechas.set(ruta,r);return r;
 }
@@ -56,7 +57,7 @@ for(const[i,s]of shows.entries()){
  items.push(`<a class="show ${i%2?"azul":"rojo"}"${ficha?` href="/${s.slug}"`:' tabindex="0"'}${f?` data-fondo="f${i}"`:""}>${titulo(s)}</a>`);
  if(ficha)fs.writeFileSync(`${D}/${s.slug}.html`,pagina(`${s.titulo} | ${s.artista}`,`${s.artista}, ${s.titulo}. ${s.fechas}. barsa, L'Hospitalet de Llobregat`,`${logo}
 <main class="ficha"><h1>${titulo(s)}</h1>
-${fotos.map((p,n)=>`<img class="foto" src="${p.src}"${p.set?` srcset="${p.set}" sizes="100vw"`:""} width="${p.w}" height="${p.h}" alt="${h(s.artista)}, ${h(s.titulo)}, ${n+1}"${n?' loading="lazy"':""}>`).join("\n")}
+${fotos.map((p,n)=>`<img class="foto${p.gif?" natural":""}" src="${p.src}"${p.set?` srcset="${p.set}" sizes="100vw"`:""} width="${p.w}" height="${p.h}" alt="${h(s.artista)}, ${h(s.titulo)}, ${n+1}"${n?' loading="lazy"':""}>`).join("\n")}
 ${s.texto?`<div class="texto">${marked.parse(s.texto)}</div>`:""}</main>`,(f??fotos[0])?.src));
 }
 fs.writeFileSync(D+"/index.html",pagina("barsa","barsa, espai d'art a L'Hospitalet de Llobregat",`<div id="fondos" aria-hidden="true">${fondos.join("")}</div>
