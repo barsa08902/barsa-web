@@ -1,0 +1,36 @@
+media:
+  input: fotos
+  output: /fotos
+  extensions: [jpg, jpeg, png, webp]
+content:
+  - name: exposiciones
+    label: Exposiciones
+    type: collection
+    path: contenido/exposiciones
+    filename: "{primary}.md"
+    view:
+      fields: [titulo, artista, inicio]
+      primary: titulo
+      sort: [inicio, titulo, artista]
+      search: [titulo, artista]
+      default:
+        sort: inicio
+        order: desc
+    fields:
+      - { name: artista, label: Artista, type: string, required: true }
+      - { name: titulo, label: Título, type: string, required: true }
+      - { name: fechas, label: Fechas, type: string, required: true, description: "Tal como se verán en la web. Ejemplo: 14 Gener - 18 Febrer, 2027" }
+      - { name: inicio, label: Fecha de inicio, type: date, required: true, description: "Decide el orden: la más reciente es Upcoming y las demás pasan a Past." }
+      - { name: fondo, label: Imagen de fondo, type: image, description: "La que ocupa toda la pantalla al pasar por el título. Es independiente de la galería." }
+      - { name: galeria, label: Galería, type: image, options: { multiple: true }, description: "Fotos de dentro de la exposición, en este orden. Sin máximo." }
+      - { name: body, label: Texto, type: rich-text }
+      - { name: oculta, label: Ocultar de la web, type: boolean, default: false }
+  - name: ajustes
+    label: Pie de página
+    type: file
+    path: contenido/ajustes.yml
+    fields:
+      - { name: direccion, label: Dirección, type: string, list: true }
+      - { name: email, label: Email, type: string }
+      - { name: instagram, label: Usuario de Instagram (sin @), type: string }
+      - { name: nota, label: Nota, type: string }
