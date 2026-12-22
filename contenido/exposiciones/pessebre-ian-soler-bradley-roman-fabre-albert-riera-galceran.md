@@ -1,7 +1,7 @@
 ---
 titulo: "pessebre"
 artista: "Ian Soler Bradley, Román Fabré, Albert Riera Galceran"
-fechas: "18 Desembre - 15 Gener, 2026"
+fechas: "18 Desembre - 22 Gener, 2026"
 inicio: "2025-12-18"
 fondo: /fotos/pessebre-fondo.jpg
 galeria:

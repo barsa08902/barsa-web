@@ -1,8 +1,8 @@
 ---
 titulo: "The Biz"
 artista: "Karla Zurita & Gunner Dongieux"
-fechas: "16 Abril - 01 Juny"
-inicio: "2026-04-16"
+fechas: "15 Abril - 05 Juny"
+inicio: "2026-04-15"
 fondo: /fotos/the-biz-2026-12.jpg
 galeria:
   - /fotos/the-biz-2026-01.jpg

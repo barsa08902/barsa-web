@@ -1,7 +1,7 @@
 ---
 titulo: "senyalar un rebot i oblidar-se'n"
 artista: "Víctor López"
-fechas: "18 Setembre - 13 Octubre, 2025"
+fechas: "18 Setembre - 31 Octubre, 2025"
 inicio: "2025-09-18"
 fondo: /fotos/senyalar-2025-01.jpg
 galeria:

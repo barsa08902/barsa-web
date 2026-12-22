@@ -1,8 +1,8 @@
 ---
 titulo: "Zoom!!!!!!!!!!!!!!/!$$"
 artista: "Horacio Alcolea Crespo"
-fechas: "16 Novembre, 2024 – 10 Gener, 2025"
-inicio: "2024-11-16"
+fechas: "16 Octubre, 2024 – 10 Gener, 2025"
+inicio: "2024-10-16"
 fondo: /fotos/zoom-2024-01.jpg
 galeria:
   - /fotos/zoom-2024-01.jpg

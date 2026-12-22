@@ -1,8 +1,8 @@
 ---
 titulo: "Bloem"
 artista: "Jack Roberts"
-fechas: "15 Gener - 12 Febrer, 2026"
-inicio: "2026-01-15"
+fechas: "22 Gener - 19 Febrer, 2026"
+inicio: "2026-01-22"
 fondo: /fotos/bloem-2026-01.jpg
 galeria:
   - /fotos/bloem-2026-01.jpg
