@@ -15,12 +15,9 @@ main{position:relative;z-index:1;padding:calc(7vh + 60px) 20px 110px}
 #past{margin-top:20px}
 #suport{display:flex;gap:40px;justify-content:center;align-items:center;margin:50px 0 20px}
 #suport img{height:60px;max-width:42%;object-fit:contain}
-footer{position:fixed;z-index:2;inset:auto 0 0;padding:12px 20px 20px;background:#fff}
+footer{position:fixed;z-index:2;inset:auto 0 0;padding:12px 20px 20px}
 footer span{margin:0 10px;display:inline-block}
-.show,h2,#suport,footer{transition:opacity .25s,background-color .25s}
-/* Con la imagen a la vista, el pie pierde el fondo blanco y se ocultan solo los títulos que quedarían debajo de él */
-body.ver footer{background:none}
-@media(min-width:480px){body.ver .show.bajo{opacity:0}}
+.show,h2,#suport,footer{transition:opacity .25s}
 .ficha{padding:200px 0 110px}
 .ficha h1{padding:0 20px}
 .ficha .foto{display:block;width:100%;height:100vh;object-fit:contain;margin-top:80px}
@@ -31,6 +28,6 @@ body.ver footer{background:none}
 @media(max-width:767px){#logo{position:absolute}}
 @media(max-width:479px){
 body{font-size:11px;line-height:15px}#logo{height:5vh}main{padding-bottom:30px}#suport img{height:44px}
-footer{position:relative;padding-top:0;background:none}
+footer{position:relative;padding-top:0}
 .ficha{padding:calc(5vh + 60px) 0 30px}.ficha .foto{height:80vh;margin-top:10px}.texto{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}

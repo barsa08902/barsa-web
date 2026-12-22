@@ -45,6 +45,7 @@ const pagina=(titulo,desc,cuerpo,img)=>`<!DOCTYPE html>
 <link rel="stylesheet" href="/web.css"></head><body>
 ${cuerpo}
 ${pie}
+<script type="module" src="/pie.js"></script>
 </body></html>`;
 const logo=`<a id="logo" href="/"><img src="/logo.png" alt="barsa"></a>`;
 const titulo=s=>[h(s.artista),s.titulo&&`<em>${h(s.titulo)}</em>`,h(s.fechas)].filter(Boolean).join("<br>");
