@@ -3,7 +3,7 @@ titulo: "Astral Projections"
 artista: "Marc Souvenir"
 fechas: "21 Març - 16 Abril"
 inicio: "2026-03-21"
-fondo: /fotos/astral-2026-04.jpg
+fondo: /fotos/astral-fondo.jpg
 galeria:
   - /fotos/astral-2026-01.jpg
   - /fotos/astral-2026-02.jpg
