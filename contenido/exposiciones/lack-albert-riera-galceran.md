@@ -14,3 +14,10 @@ galeria:
   - /fotos/lack-2026-07.jpg
   - /fotos/lack-2026-08.jpg
 ---
+Sèries > Sèrie LACK
+
+Afegir un toc personal a la teva llar és més fàcil si tries mobles intel·ligents com les taules i els prestatges LACK. La paret serà el llenç i LACK, el pinzell. Com que els cargols de muntatge queden ocults, disposes de total llibertat per muntar aquestes solucions.
+
+Series > LACK series
+
+Adding a personal touch becomes easier with smart furniture, like our LACK shelves and tables. Use your wall as a canvas and LACK as your brush. Thanks to its concealed mounting, you have full freedom.
