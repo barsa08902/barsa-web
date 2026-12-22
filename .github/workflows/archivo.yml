@@ -1,0 +1,14 @@
+name: Leer archivo de exposiciones
+on: { push: { branches: [importacion], paths: [scripts/archivo.*] } }
+permissions: { contents: write }
+jobs:
+  leer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node scripts/archivo.mjs
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add tmp && git commit -m "Lectura del archivo [skip ci]" && git push
