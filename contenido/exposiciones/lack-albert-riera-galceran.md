@@ -1,8 +1,8 @@
 ---
 titulo: "LACK"
 artista: "Albert Riera Galceran"
-fechas: "Desembre, 2026"
-inicio: "2026-12-01"
+fechas: "12 Desembre - 22 Gener, 2027"
+inicio: "2026-12-12"
 fondo: /fotos/lack-2026-01.jpg
 galeria:
   - /fotos/lack-2026-01.jpg

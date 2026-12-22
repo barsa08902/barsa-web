@@ -25,9 +25,8 @@ footer span{margin:0 10px;display:inline-block}
 .texto{margin:60px 20px 40px;text-align:left}
 .texto p{margin:0 0 20px}
 .texto a{text-decoration:underline}
-@media(max-width:767px){#logo{position:absolute}}
 @media(max-width:479px){
-body{font-size:11px;line-height:15px}#logo{height:5vh}main{padding-bottom:30px}#suport img{height:44px}
-footer{position:relative;padding-top:0}
-.ficha{padding:calc(5vh + 60px) 0 30px}.ficha .foto{height:80vh;margin-top:10px}.texto{margin-top:20px}}
+body{font-size:11px;line-height:15px}#logo{height:5vh}main{padding-bottom:90px}#suport img{height:44px}
+footer{padding:8px 12px 12px}footer span{margin:0 6px}
+.ficha{padding:calc(5vh + 60px) 0 90px}.ficha .foto{height:80vh;margin-top:10px}.texto{margin-top:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
