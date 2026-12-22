@@ -3,7 +3,7 @@ titulo: "Slaves in Paradise"
 artista: "Cole Denyer"
 fechas: "10 Setembre - 22 Octubre"
 inicio: "2026-09-10"
-fondo: /fotos/slaves-2026-01.jpg
+fondo: /fotos/slaves-fondo.jpg
 galeria:
   - /fotos/slaves-2026-01.jpg
   - /fotos/slaves-2026-02.jpg

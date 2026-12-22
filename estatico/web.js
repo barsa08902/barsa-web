@@ -4,6 +4,7 @@ const cargar=i=>{if(i&&!i.src){i.src=i.dataset.src}return i};
 function activar(s){
  const f=s&&cargar(fondo(s));
  for(const i of fondos.children)i.classList.toggle("on",i===f);
+ document.body.classList.toggle("oscuro",!!f&&"oscuro"in s.dataset);
 }
 for(const s of shows){s.onmouseenter=s.onfocus=()=>activar(s);s.onmouseleave=s.onblur=()=>activar(null)}
 const tactil=matchMedia("(hover:none)").matches;

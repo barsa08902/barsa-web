@@ -3,7 +3,7 @@ titulo: "Paramount"
 artista: "Román Fabré"
 fechas: "23 Juliol - 04 Setembre"
 inicio: "2026-07-23"
-fondo: /fotos/paramount-2026-03.jpg
+fondo: /fotos/paramount-fondo.jpg
 galeria:
   - /fotos/paramount-2026-01.jpg
   - /fotos/paramount-2026-02.jpg

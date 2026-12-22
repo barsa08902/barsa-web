@@ -3,7 +3,7 @@ titulo: "Help Me"
 artista: "Tisch Abelow and Joshua Abelow"
 fechas: "06 Novembre - 12 Desembre, 2025"
 inicio: "2025-11-06"
-fondo: /fotos/help-2025-01.jpg
+fondo: /fotos/help-fondo.jpg
 galeria:
   - /fotos/help-2025-01.jpg
   - /fotos/help-2025-02.jpg

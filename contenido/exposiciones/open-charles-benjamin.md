@@ -3,7 +3,7 @@ titulo: "OPEN"
 artista: "Charles Benjamin"
 fechas: "15 Maig - 19 Juny, 2025"
 inicio: "2025-05-15"
-fondo: /fotos/open-2025-01.jpg
+fondo: /fotos/open-fondo.jpg
 galeria:
   - /fotos/open-2025-01.jpg
   - /fotos/open-2025-02.jpg

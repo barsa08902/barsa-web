@@ -3,7 +3,7 @@ titulo: "Squirrel Killer"
 artista: "Elsa Estrella"
 fechas: "25 Juny - 20 Juliol"
 inicio: "2026-06-25"
-fondo: /fotos/squirrel-2026-02.jpg
+fondo: /fotos/squirrel-fondo.jpg
 galeria:
   - /fotos/squirrel-2026-01.jpg
   - /fotos/squirrel-2026-02.jpg

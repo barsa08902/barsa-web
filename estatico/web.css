@@ -12,6 +12,9 @@ main{position:relative;z-index:1;padding:calc(7vh + 60px) 20px 110px}
 .show{display:block;width:fit-content;min-width:min(340px,100%);margin:0 auto;padding:20px 0}
 .rojo:is(:hover,:focus-visible,.on){color:var(--rojo)}
 .azul:is(:hover,:focus-visible,.on){color:var(--azul)}
+body{transition:color .35s}
+body.oscuro{--rojo:#ff3b30;color:#fff}
+body.oscuro #suport img{filter:brightness(0) invert(1)}
 #past{margin-top:20px}
 #suport{display:flex;gap:40px;justify-content:center;align-items:center;margin:50px 0 20px}
 #suport img{height:60px;max-width:42%;object-fit:contain}

@@ -4,7 +4,7 @@ import path from "node:path";
 import {parse} from "yaml";
 import {marked} from "marked";
 import sharp from "sharp";
-const D="dist",C="contenido/exposiciones";
+const LIMITE=85,D="dist",C="contenido/exposiciones";
 const h=s=>String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const aviso=m=>console.warn("AVISO:",m);
 fs.rmSync(D,{recursive:true,force:true});fs.mkdirSync(D+"/f",{recursive:true});
@@ -50,12 +50,18 @@ ${pie}
 const logo=`<a id="logo" href="/"><img src="/logo.png" alt="barsa"></a>`;
 const titulo=s=>[h(s.artista),s.titulo&&`<em>${h(s.titulo)}</em>`,h(s.fechas)].filter(Boolean).join("<br>");
 
+// Mide la franja central del fondo, donde van los títulos: si es oscura, la letra pasa a blanco.
+async function oscuro(ruta){
+ const {data}=await sharp(path.join("fotos",decodeURI(ruta).replace(/^\/?fotos\//,""))).rotate().resize(100,100,{fit:"fill"}).extract({left:35,top:0,width:30,height:100}).greyscale().raw().toBuffer({resolveWithObject:true});
+ return data.reduce((a,b)=>a+b,0)/data.length;
+}
 const items=[],fondos=[];
 for(const[i,s]of shows.entries()){
  const f=await foto(s.fondo),fotos=(await Promise.all(s.galeria.map(async g=>await foto(g)))).filter(Boolean);
  const ficha=fotos.length||s.texto;
+ const luz=f?await oscuro(s.fondo):255;
  if(f)fondos.push(`<img id="f${i}" alt="" data-src="${f.src}">`);
- items.push(`<a class="show ${i%2?"azul":"rojo"}"${ficha?` href="/${s.slug}"`:' tabindex="0"'}${f?` data-fondo="f${i}"`:""}>${titulo(s)}</a>`);
+ items.push(`<a class="show ${i%2?"azul":"rojo"}"${ficha?` href="/${s.slug}"`:' tabindex="0"'}${f?` data-fondo="f${i}"${luz<LIMITE?" data-oscuro":""}`:""}>${titulo(s)}</a>`);
  if(ficha)fs.writeFileSync(`${D}/${s.slug}.html`,pagina(`${s.titulo} | ${s.artista}`,`${s.artista}, ${s.titulo}. ${s.fechas}. barsa, L'Hospitalet de Llobregat`,`${logo}
 <main class="ficha"><h1>${titulo(s)}</h1>
 ${fotos.map((p,n)=>`<img class="foto${p.gif?" natural":""}" src="${p.src}"${p.set?` srcset="${p.set}" sizes="100vw"`:""} width="${p.w}" height="${p.h}" alt="${h(s.artista)}, ${h(s.titulo)}, ${n+1}"${n?' loading="lazy"':""}>`).join("\n")}
