@@ -16,3 +16,7 @@ if(matchMedia("(hover:none)").matches){
  const o=new IntersectionObserver(es=>{es.forEach(e=>e.target.classList.toggle("on",e.isIntersecting));activar(shows.find(s=>s.classList.contains("on")))},{rootMargin:"-49% 0px -50% 0px"});
  shows.forEach(s=>o.observe(s));
 }
+// Marca los títulos que quedan debajo del pie fijo.
+const pie=document.querySelector("footer");
+const bajo=new IntersectionObserver(es=>es.forEach(e=>e.target.classList.toggle("bajo",e.isIntersecting)),{rootMargin:`${pie.offsetHeight-innerHeight}px 0px 0px 0px`});
+shows.forEach(s=>bajo.observe(s));

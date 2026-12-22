@@ -47,7 +47,7 @@ ${cuerpo}
 ${pie}
 </body></html>`;
 const logo=`<a id="logo" href="/"><img src="/logo.png" alt="barsa"></a>`;
-const titulo=s=>`${h(s.artista)}<br><em>${h(s.titulo)}</em><br>${h(s.fechas)}`;
+const titulo=s=>[h(s.artista),s.titulo&&`<em>${h(s.titulo)}</em>`,h(s.fechas)].filter(Boolean).join("<br>");
 
 const items=[],fondos=[];
 for(const[i,s]of shows.entries()){
@@ -62,7 +62,7 @@ ${s.texto?`<div class="texto">${marked.parse(s.texto)}</div>`:""}</main>`,(f??fo
 }
 fs.writeFileSync(D+"/index.html",pagina("barsa","barsa, espai d'art a L'Hospitalet de Llobregat",`<div id="fondos" aria-hidden="true">${fondos.join("")}</div>
 ${logo}
-<main><h2>Upcoming</h2>${items[0]??""}
+<main><h2>Current</h2>${items[0]??""}
 <h2 id="past">Past</h2>${items.slice(1).join("\n")}
 <div id="suport"><img src="/ajuntament.png" alt="Ajuntament de L'Hospitalet"><img src="/districte.png" alt="Districte Cultural L'H"></div></main>
 <script type="module" src="/web.js"></script>`));
