@@ -1,0 +1,20 @@
+name: Prueba iPhone
+on: {push: {branches: [pruebas-iphone]}}
+permissions: {contents: write}
+jobs:
+  prueba:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - run: npm ci && node build.mjs && node prueba/variantes.mjs
+      - run: |
+          (cd dist && python3 -m http.server 8000 >/dev/null 2>&1 &)
+          xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "iOS|iPhone" 
+          mkdir -p prueba/capturas
+          bash prueba/capturar.sh
+      - if: always()
+        run: |
+          git add prueba/capturas && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Capturas [skip ci]" && git push || true
