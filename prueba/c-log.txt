@@ -1,1 +1,62 @@
-1130 1410 true 1130 1410 113696
+node:internal/modules/run_main:123
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('.link-4.about').first()
+    - locator resolved to <a href="#" class="link-4 about expo-box" data-w-id="fa0154c7-1a36-a277-35ea-e760117c2ea8">…</a>
+  - attempting click action
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <a class="link-50 expo-box" href="mailto:hello@albertrieragalceran.com">…</a> from <div class="column-5 w-col w-col-9">…</div> subtree intercepts pointer events
+    - retrying click action
+    - waiting 20ms
+    2 × waiting for element to be visible, enabled and stable
+      - element is visible, enabled and stable
+      - scrolling into view if needed
+      - done scrolling
+      - <a class="link-50 expo-box" href="mailto:hello@albertrieragalceran.com">…</a> from <div class="column-5 w-col w-col-9">…</div> subtree intercepts pointer events
+    - retrying click action
+      - waiting 100ms
+    45 × waiting for element to be visible, enabled and stable
+       - element is visible, enabled and stable
+       - scrolling into view if needed
+       - done scrolling
+       - <a class="link-50 expo-box" href="mailto:hello@albertrieragalceran.com">…</a> from <div class="column-5 w-col w-col-9">…</div> subtree intercepts pointer events
+     - retrying click action
+       - waiting 500ms
+
+    at /home/runner/work/barsa-web/barsa-web/prueba/w.mjs:12:44 {
+  log: [
+    "  - waiting for locator('.link-4.about').first()",
+    '    - locator resolved to <a href="#" class="link-4 about expo-box" data-w-id="fa0154c7-1a36-a277-35ea-e760117c2ea8">…</a>',
+    '  - attempting click action',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <a class="link-50 expo-box" href="mailto:hello@albertrieragalceran.com">…</a> from <div class="column-5 w-col w-col-9">…</div> subtree intercepts pointer events',
+    '    - retrying click action',
+    '    - waiting 20ms',
+    '    2 × waiting for element to be visible, enabled and stable',
+    '      - element is visible, enabled and stable',
+    '      - scrolling into view if needed',
+    '      - done scrolling',
+    '      - <a class="link-50 expo-box" href="mailto:hello@albertrieragalceran.com">…</a> from <div class="column-5 w-col w-col-9">…</div> subtree intercepts pointer events',
+    '    - retrying click action',
+    '      - waiting 100ms',
+    '    45 × waiting for element to be visible, enabled and stable',
+    '       - element is visible, enabled and stable',
+    '       - scrolling into view if needed',
+    '       - done scrolling',
+    '       - <a class="link-50 expo-box" href="mailto:hello@albertrieragalceran.com">…</a> from <div class="column-5 w-col w-col-9">…</div> subtree intercepts pointer events',
+    '     - retrying click action',
+    '       - waiting 500ms'
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v22.24.0
