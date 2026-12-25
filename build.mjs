@@ -40,7 +40,7 @@ async function foto(ruta){
 const aj=parse(fs.readFileSync("contenido/ajustes.yml","utf8"));
 const pie=`<footer>${(aj.direccion??[]).map(x=>`<span>${h(x)}</span>`).join("")}<a href="mailto:${h(aj.email)}"><span>${h(aj.email)}</span></a><a href="https://www.instagram.com/${h(aj.instagram)}"><span>@${h(aj.instagram)}</span></a><br>${h(aj.nota)}</footer>`;
 const pagina=(titulo,desc,cuerpo,img)=>`<!DOCTYPE html>
-<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="ca"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>${h(titulo)}</title><meta name="description" content="${h(desc)}"><meta property="og:title" content="${h(titulo)}">${img?`<meta property="og:image" content="https://www.barsa08902.com${img}">`:""}
 <link rel="stylesheet" href="/web.css"></head><body>
 ${cuerpo}
@@ -55,12 +55,18 @@ async function oscuro(ruta){
  const {data}=await sharp(path.join("fotos",decodeURI(ruta).replace(/^\/?fotos\//,""))).rotate().resize(100,100,{fit:"fill"}).extract({left:35,top:0,width:30,height:100}).greyscale().raw().toBuffer({resolveWithObject:true});
  return data.reduce((a,b)=>a+b,0)/data.length;
 }
+// Color medio del borde de arriba y del de abajo: en iPhone rellena las barras de Safari donde la foto no puede llegar.
+async function bordes(ruta){
+ const {data:d,info}=await sharp(path.join("fotos",decodeURI(ruta).replace(/^\/?fotos\//,""))).rotate().flatten({background:"#fff"}).toColourspace("srgb").resize(40,40,{fit:"fill"}).raw().toBuffer({resolveWithObject:true});
+ const c=info.channels,media=y=>"#"+[0,1,2].map(k=>{let t=0;for(let x=10;x<30;x++)t+=d[(y*40+x)*c+Math.min(k,c-1)];return Math.round(t/20).toString(16).padStart(2,"0")}).join("");
+ return[media(1),media(38)];
+}
 const items=[],fondos=[];
 for(const[i,s]of shows.entries()){
  const f=await foto(s.fondo),fotos=(await Promise.all(s.galeria.map(async g=>await foto(g)))).filter(Boolean);
  const ficha=fotos.length||s.texto;
  const luz=f?await oscuro(s.fondo):255;
- if(f)fondos.push(`<img id="f${i}" alt="" data-src="${f.src}">`);
+ if(f){const[a,b]=await bordes(s.fondo);fondos.push(`<img id="f${i}" alt="" data-src="${f.src}" data-arriba="${a}" data-abajo="${b}">`)}
  items.push(`<a class="show ${i%2?"azul":"rojo"}"${ficha?` href="/${s.slug}"`:' tabindex="0"'}${f?` data-fondo="f${i}"${luz<LIMITE?" data-oscuro":""}`:""}>${titulo(s)}</a>`);
  if(ficha)fs.writeFileSync(`${D}/${s.slug}.html`,pagina(`${s.titulo} | ${s.artista}`,`${s.artista}, ${s.titulo}. ${s.fechas}. barsa, L'Hospitalet de Llobregat`,`${logo}
 <main class="ficha"><h1>${titulo(s)}</h1>
