@@ -12,6 +12,6 @@ jobs:
       - uses: actions/setup-node@v4
         with: {node-version: 22}
       - run: mkdir /tmp/x && cd /tmp/x && npm init -y >/dev/null && npm i playwright sharp && npx playwright install --with-deps webkit
-      - run: rm -rf prueba/c; mkdir -p prueba/c; ln -s /tmp/x/node_modules node_modules; node prueba/r.mjs > prueba/c-log.txt 2>&1; ls /dev/null; rm node_modules
+      - run: rm -rf prueba/c; mkdir -p prueba/c; ln -s /tmp/x/node_modules node_modules; node prueba/w.mjs > prueba/c-log.txt 2>&1; ls /dev/null; rm node_modules
       - if: always()
         run: git add prueba && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Capturas" && git push
