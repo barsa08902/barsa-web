@@ -3,7 +3,8 @@ on: {push: {branches: [pruebas-iphone]}}
 permissions: {contents: write}
 jobs:
   prueba:
-    runs-on: macos-26
+    strategy: {fail-fast: false, matrix: {so: [macos-26, macos-15, macos-latest]}}
+    runs-on: ${{ matrix.so }}
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -13,8 +14,8 @@ jobs:
       - run: |
           (cd dist && python3 -m http.server 8000 >/dev/null 2>&1 &)
           xcrun simctl list runtimes; xcrun simctl list devices available | grep -E "iOS|iPhone" 
-          mkdir -p prueba/capturas
+          export SAL=prueba/capturas/${{ matrix.so }}; mkdir -p $SAL
           bash prueba/capturar.sh
       - if: always()
         run: |
-          git add prueba/capturas && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Capturas [skip ci]" && git push || true
+          git add prueba/capturas && git -c user.name=Claude -c user.email=noreply@anthropic.com commit -qm "Capturas [skip ci]" ; for i in 1 2 3 4; do git pull -q --rebase && git push && break; sleep 5; done
