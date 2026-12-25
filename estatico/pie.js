@@ -3,6 +3,7 @@ const pie=document.querySelector("footer"),textos=document.querySelectorAll("mai
 let pedido=0;
 function recortar(){
  pedido=0;const fijo=getComputedStyle(pie).position==="fixed",y=pie.getBoundingClientRect().top;
+ if(document.getElementById("rollo")){for(const t of textos)t.style.webkitMaskImage=t.style.maskImage="";return} // en iPhone lo hace web.css
  for(const t of textos){const r=t.getBoundingClientRect(),c=y-r.top,
   m=fijo&&r.bottom>y&&r.top<innerHeight?`linear-gradient(#000 ${c-24}px,transparent ${c}px)`:"";
   t.style.webkitMaskImage=m;t.style.maskImage=m}

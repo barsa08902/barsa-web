@@ -55,18 +55,18 @@ async function oscuro(ruta){
  const {data}=await sharp(path.join("fotos",decodeURI(ruta).replace(/^\/?fotos\//,""))).rotate().resize(100,100,{fit:"fill"}).extract({left:35,top:0,width:30,height:100}).greyscale().raw().toBuffer({resolveWithObject:true});
  return data.reduce((a,b)=>a+b,0)/data.length;
 }
-// Color medio del borde de arriba y del de abajo: en iPhone rellena las barras de Safari donde la foto no puede llegar.
-async function bordes(ruta){
+// Color medio del borde de arriba: en iPhone rellena la barra de la hora si la foto no puede llegar.
+async function borde(ruta){
  const {data:d,info}=await sharp(path.join("fotos",decodeURI(ruta).replace(/^\/?fotos\//,""))).rotate().flatten({background:"#fff"}).toColourspace("srgb").resize(40,40,{fit:"fill"}).raw().toBuffer({resolveWithObject:true});
  const c=info.channels,media=y=>"#"+[0,1,2].map(k=>{let t=0;for(let x=10;x<30;x++)t+=d[(y*40+x)*c+Math.min(k,c-1)];return Math.round(t/20).toString(16).padStart(2,"0")}).join("");
- return[media(1),media(38)];
+ return media(1);
 }
 const items=[],fondos=[];
 for(const[i,s]of shows.entries()){
  const f=await foto(s.fondo),fotos=(await Promise.all(s.galeria.map(async g=>await foto(g)))).filter(Boolean);
  const ficha=fotos.length||s.texto;
  const luz=f?await oscuro(s.fondo):255;
- if(f){const[a,b]=await bordes(s.fondo);fondos.push(`<img id="f${i}" alt="" data-src="${f.src}" data-arriba="${a}" data-abajo="${b}">`)}
+ if(f){const a=await borde(s.fondo);fondos.push(`<img id="f${i}" alt="" data-src="${f.src}" data-arriba="${a}">`)}
  items.push(`<a class="show ${i%2?"azul":"rojo"}"${ficha?` href="/${s.slug}"`:' tabindex="0"'}${f?` data-fondo="f${i}"${luz<LIMITE?" data-oscuro":""}`:""}>${titulo(s)}</a>`);
  if(ficha)fs.writeFileSync(`${D}/${s.slug}.html`,pagina(`${s.titulo} | ${s.artista}`,`${s.artista}, ${s.titulo}. ${s.fechas}. barsa, L'Hospitalet de Llobregat`,`${logo}
 <main class="ficha"><h1>${titulo(s)}</h1>
