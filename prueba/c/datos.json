@@ -1,0 +1,37 @@
+[
+ {
+  "n": "nuevo",
+  "pesos": [
+   [
+    "6b2e386ee12ad67397e30968_camuflaje-fondo.webp",
+    200,
+    139136
+   ],
+   [
+    "antalla%202025-07-19%20a%20las%2019.46.07.png",
+    200,
+    2833575
+   ],
+   [
+    "909/6b2e386fdd7748e5bd86dff8_about-fondo.webp",
+    200,
+    113696
+   ]
+  ],
+  "log": [],
+  "i": {
+   "cls": "w-mod-js w-mod-touch w-mod-ix quieto wf-varela-n4-active wf-active",
+   "y": 70,
+   "ih": 659,
+   "bg": "url(\"https://cdn.prod.website-files.com/6b2a411ab281419d8b220dc2/6b2e3878120458fd15faf136_6b2e386ee12ad67397e30968_camuflaje-fondo.webp\")",
+   "pos": "absolute",
+   "w": "393px",
+   "hh": "799px",
+   "z": "-1",
+   "htmlbg": "rgb(255, 255, 255)",
+   "body": "clip",
+   "bodyh": 799,
+   "col": 294.75
+  }
+ }
+]
