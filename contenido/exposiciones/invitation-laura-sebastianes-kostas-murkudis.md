@@ -6,7 +6,6 @@ inicio: "2026-11-14"
 fondo: /fotos/invitation-fondo.jpg
 galeria:
   - /fotos/invitation-2026-01.jpg
-  - /fotos/invitation-2026-02.jpg
   - /fotos/invitation-2026-03.jpg
   - /fotos/invitation-2026-04.jpg
   - /fotos/invitation-2026-05.jpg
